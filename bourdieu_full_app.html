@@ -1,0 +1,617 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f5f4f0;--bg3:#eceae5;
+  --text:#1a1a18;--text2:#5a5a56;--text3:#9a9994;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --accent:#534AB7;--accent2:#3F38A0;
+  --r:10px;--r-sm:7px;
+}
+body{font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg);padding:16px}
+h2{font-size:17px;font-weight:600;margin-bottom:2px}
+.sub{font-size:12px;color:var(--text3);margin-bottom:18px}
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:0.5px solid var(--border);padding-bottom:0}
+.tab{padding:7px 16px;border-radius:var(--r-sm) var(--r-sm) 0 0;font-size:13px;cursor:pointer;
+     border:0.5px solid transparent;background:none;color:var(--text2);font-weight:500;transition:all .15s;margin-bottom:-1px}
+.tab.active{background:var(--bg);border-color:var(--border);border-bottom-color:var(--bg);color:var(--text)}
+.tab:not(.active):hover{background:var(--bg2)}
+.card{background:var(--bg2);border-radius:var(--r);padding:16px;margin-bottom:12px;border:0.5px solid var(--border)}
+.card-title{font-size:13px;font-weight:500;margin-bottom:10px;color:var(--text)}
+input[type=text],input[type=number],select,textarea{
+  background:var(--bg);color:var(--text);border:0.5px solid var(--border2);
+  border-radius:var(--r-sm);padding:6px 10px;font-size:13px;font-family:inherit;outline:none;width:100%}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input[type=number]{width:64px}
+input[type=color]{width:36px;height:30px;border:0.5px solid var(--border2);border-radius:var(--r-sm);
+  padding:2px;background:var(--bg);cursor:pointer}
+button{padding:7px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:500;
+  border:0.5px solid var(--border2);background:var(--bg);color:var(--text);
+  cursor:pointer;transition:background .13s,transform .1s;white-space:nowrap}
+button:hover{background:var(--bg3)}
+button:active{transform:scale(0.98)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent2)}
+.btn-danger{color:#c0392b;border-color:rgba(192,57,43,0.25)}
+.btn-danger:hover{background:#fff0ee}
+.btn-sm{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row-sep{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.row-sep:last-child{border-bottom:none}
+.lbl{font-size:12px;color:var(--text2);white-space:nowrap;flex-shrink:0}
+.lbl-top{font-size:12px;color:var(--text2);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:500;color:#fff}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:500}
+.tag-hi{background:#EAF3DE;color:#27500A}
+.tag-mid{background:#FAEEDA;color:#633806}
+.tag-lo{background:#FCEBEB;color:#791F1F}
+.opt-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.opt-row input[type=text]{flex:1}
+.hint{font-size:11px;color:var(--text3);line-height:1.6;margin-bottom:10px}
+.err{color:#c0392b;font-size:12px;margin-top:6px;display:none}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.metric-card{background:var(--bg2);border-radius:var(--r-sm);padding:12px 8px;text-align:center;border:0.5px solid var(--border)}
+.metric-val{font-size:22px;font-weight:600}
+.metric-lbl{font-size:11px;color:var(--text2);margin-bottom:3px}
+.metric-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.chart-title{font-size:13px;font-weight:500;margin-bottom:6px}
+.chart-sub{font-size:11px;color:var(--text3);margin-bottom:10px}
+.chart-wrap{position:relative;width:100%}
+.q-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ql{padding:8px 10px;border-radius:var(--r-sm);background:var(--bg2);border:0.5px solid var(--border)}
+.ql-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.ql-desc{font-size:11px;color:var(--text3)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:7px 10px;text-align:left;font-weight:500;font-size:11px;color:var(--text2);
+   background:var(--bg2);border-bottom:0.5px solid var(--border);white-space:nowrap}
+td{padding:5px 10px;border-bottom:0.5px solid var(--border)}
+tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto}
+.export-box textarea{font-family:monospace;font-size:11px;min-height:80px;resize:vertical}
+.drag-handle{cursor:grab;color:var(--text3);padding:0 4px;font-size:16px;user-select:none}
+.q-block{background:var(--bg);border-radius:var(--r-sm);border:0.5px solid var(--border);margin-bottom:8px;padding:12px}
+.q-header{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.q-num{font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0}
+.saved-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a18;color:#fff;
+  padding:8px 18px;border-radius:20px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+.saved-toast.show{opacity:1}
+.vtab-area{display:none}
+.vtab-area.active{display:block}
+textarea{resize:vertical}
+</style>
+
+<h2 id="app-title">Анализатор капиталов Бурдьё</h2>
+<p class="sub" id="app-sub">Школа юного социолога</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="setMainTab('settings')">⚙️ Настройки опросника</button>
+  <button class="tab" onclick="setMainTab('analyze')">📊 Анализ данных</button>
+</div>
+
+<!-- ═══════════════ НАСТРОЙКИ ═══════════════ -->
+<div class="vtab-area active" id="tab-settings">
+
+  <div class="card">
+    <p class="card-title">Основное</p>
+    <div class="grid2">
+      <div><p class="lbl-top">Название приложения</p><input type="text" id="cfg-title" placeholder="Анализатор капиталов Бурдьё"></div>
+      <div><p class="lbl-top">Подзаголовок</p><input type="text" id="cfg-sub" placeholder="Школа юного социолога"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <p class="card-title" style="margin:0">Капиталы</p>
+      <button class="btn-sm" onclick="addCapital()">+ Добавить</button>
+    </div>
+    <p class="hint">Каждый капитал — это группа вопросов. Назначьте роли: <b>X</b> и <b>Y</b> — оси графика, <b>Размер</b> — размер пузырька.</p>
+    <div id="caps-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <p class="card-title" style="margin:0">Вопросы</p>
+      <button class="btn-sm" onclick="addQuestion()">+ Добавить вопрос</button>
+    </div>
+    <p class="hint">Порядок вопросов должен совпадать с порядком в Google Forms. Ответы распознаются по ключевым словам (через |).</p>
+    <div id="qs-list"></div>
+  </div>
+
+  <div class="row" style="margin-bottom:16px;gap:8px;flex-wrap:wrap">
+    <button class="btn-primary" onclick="saveConfig()">💾 Сохранить настройки</button>
+    <button onclick="exportConfig()">📤 Экспорт конфига</button>
+    <button onclick="document.getElementById('import-area').style.display=document.getElementById('import-area').style.display==='none'?'block':'none'">📥 Импорт конфига</button>
+    <button onclick="resetConfig()" style="color:var(--text3)">Сбросить к умолчанию</button>
+  </div>
+  <div id="import-area" style="display:none" class="card export-box">
+    <p class="card-title">Вставьте JSON конфига</p>
+    <textarea id="import-text" placeholder='{"title":"...","capitals":[...],"questions":[...]}'></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn-primary btn-sm" onclick="importConfig()">Применить</button>
+      <span class="err" id="import-err" style="display:inline"></span>
+    </div>
+  </div>
+  <div id="export-area" style="display:none" class="card export-box">
+    <p class="card-title">Конфиг для передачи коллеге</p>
+    <textarea id="export-text" readonly onclick="this.select()"></textarea>
+    <p class="hint" style="margin-top:6px">Скопируйте текст → отправьте коллеге → он вставит в «Импорт конфига»</p>
+  </div>
+</div>
+
+<!-- ═══════════════ АНАЛИЗ ═══════════════ -->
+<div class="vtab-area" id="tab-analyze">
+
+  <div id="analyze-upload">
+    <div class="card">
+      <p class="card-title">Загрузить данные</p>
+      <p class="hint">Экспортируйте из Google Таблиц: <b>Файл → Скачать → CSV</b>. Вставьте содержимое ниже.<br>
+      Первый столбец (Отметка времени) пропускается. Порядок вопросов — как в настройках.</p>
+      <textarea id="csv-input" style="min-height:110px;font-family:monospace;font-size:11px" placeholder="Вставьте содержимое CSV..."></textarea>
+      <div class="err" id="csv-err"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-primary" onclick="processCSV()">Рассчитать →</button>
+        <button onclick="loadSample()">Загрузить пример</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="card-title">Порядок вопросов</p>
+      <div class="tbl-wrap"><table id="scheme-table"></table></div>
+    </div>
+  </div>
+
+  <div id="analyze-results" style="display:none">
+    <div class="tabs" style="border-color:var(--border)">
+      <button class="tab active" onclick="setSubTab('overview')">Обзор</button>
+      <button class="tab" onclick="setSubTab('space')">Пространство</button>
+      <button class="tab" onclick="setSubTab('charts')">Графики</button>
+      <button class="tab" onclick="setSubTab('table')">Таблица</button>
+    </div>
+    <div class="vtab-area active" id="subtab-overview">
+      <div class="metric-grid" id="metric-cards"></div>
+      <div class="card">
+        <p class="chart-title">Распределение по квадрантам</p>
+        <div class="chart-wrap" style="height:200px"><canvas id="quad-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="vtab-area" id="subtab-space">
+      <div class="card">
+        <p class="chart-title" id="scat-title">Пространство Бурдьё</p>
+        <p class="chart-sub">Размер точки = размерный капитал. Наведите для подробностей.</p>
+        <div class="chart-wrap" style="height:360px"><canvas id="scat-chart"></canvas></div>
+        <div class="q-legend" id="q-legend"></div>
+      </div>
+    </div>
+    <div class="vtab-area" id="subtab-charts">
+      <div class="card">
+        <p class="chart-title">Средние значения (% от максимума)</p>
+        <div class="chart-wrap" style="height:200px"><canvas id="bar-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <p class="chart-title">Распределение итоговых баллов</p>
+        <div class="chart-wrap" style="height:180px"><canvas id="dist-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="vtab-area" id="subtab-table">
+      <div class="card">
+        <p class="chart-title">Таблица — <span id="rcnt"></span> респондентов</p>
+        <div class="tbl-wrap"><table><thead id="res-thead"></thead><tbody id="res-tbody"></tbody></table></div>
+      </div>
+    </div>
+    <div class="row" style="padding:4px 0 20px"><button onclick="resetAnalysis()">← Новый файл</button></div>
+  </div>
+</div>
+
+<div class="saved-toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── DEFAULT CONFIG ──────────────────────────────────────────
+const DEFAULT = {
+  title: "Анализатор капиталов Бурдьё",
+  subtitle: "Школа юного социолога",
+  capitals: [
+    {id:"ec",label:"Экономический",emoji:"💰",color:"#BA7517",role:"x"},
+    {id:"cu",label:"Культурный",   emoji:"📚",color:"#534AB7",role:"y"},
+    {id:"so",label:"Социальный",   emoji:"🤝",color:"#0F6E56",role:"size"},
+    {id:"sy",label:"Символический",emoji:"🏅",color:"#993C1D",role:"other"},
+  ],
+  questions:[
+    {capital:"ec",label:"Доход семьи",    options:[{text:"ниже среднего|ниже",score:0},{text:"средний|средне",score:1},{text:"выше среднего|выше",score:2}]},
+    {capital:"ec",label:"Отпуск",         options:[{text:"не ездим|не езжу",score:0},{text:"несколько лет|редко",score:1},{text:"каждый год|ежегодно",score:2}]},
+    {capital:"ec",label:"Жильё",          options:[{text:"аренда|снимаем",score:0},{text:"квартира|своё",score:1},{text:"дом|несколько",score:2}]},
+    {capital:"cu",label:"Образование",    options:[{text:"среднее",score:0},{text:"специальное|техникум",score:1},{text:"высшее|университет",score:2}]},
+    {capital:"cu",label:"Книги дома",     options:[{text:"меньше|мало",score:0},{text:"20–100|20-100",score:1},{text:"больше|много",score:2}]},
+    {capital:"cu",label:"Культурные события",options:[{text:"никогда|редко",score:0},{text:"несколько раз",score:1},{text:"месяц|регулярно",score:2}]},
+    {capital:"cu",label:"Хобби",          options:[{text:"нет",score:0},{text:"одно",score:1},{text:"два|несколько",score:2}]},
+    {capital:"so",label:"Деловые знакомства",options:[{text:"нет",score:0},{text:"1–2|1-2",score:1},{text:"несколько|много",score:2}]},
+    {capital:"so",label:"Сообщества/клубы",options:[{text:"нет|не участвую",score:0},{text:"одном",score:1},{text:"двух|нескольких",score:2}]},
+    {capital:"so",label:"Окружение",      options:[{text:"похожего",score:0},{text:"разного|разные",score:1},{text:"выше по статусу|значительно",score:2}]},
+    {capital:"sy",label:"Проф. признание",options:[{text:"нет",score:0},{text:"что-то|есть",score:1},{text:"выраженное|да",score:2}]},
+    {capital:"sy",label:"Уважение",       options:[{text:"нет",score:0},{text:"скорее да",score:1},{text:"определённо|определенно",score:2}]},
+  ]
+};
+
+// ── STATE ───────────────────────────────────────────────────
+let CFG = JSON.parse(JSON.stringify(DEFAULT));
+let charts = {};
+
+// ── STORAGE ─────────────────────────────────────────────────
+async function loadFromStorage() {
+  try {
+    const r = await window.storage.get('bourdieu_config');
+    if (r && r.value) CFG = JSON.parse(r.value);
+  } catch(_) {}
+}
+async function saveToStorage() {
+  try { await window.storage.set('bourdieu_config', JSON.stringify(CFG)); } catch(_) {}
+}
+
+// ── TABS ────────────────────────────────────────────────────
+function setMainTab(name) {
+  ['settings','analyze'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t===name);
+  });
+  document.querySelectorAll('.tabs:first-of-type .tab').forEach((el,i) => {
+    el.classList.toggle('active', ['settings','analyze'][i]===name);
+  });
+  if (name==='analyze') buildSchemeTable();
+}
+function setSubTab(name) {
+  ['overview','space','charts','table'].forEach(t => {
+    document.getElementById('subtab-'+t).classList.toggle('active', t===name);
+  });
+  document.querySelectorAll('#analyze-results .tabs .tab').forEach((el,i) => {
+    el.classList.toggle('active', ['overview','space','charts','table'][i]===name);
+  });
+  setTimeout(()=>Object.values(charts).forEach(c=>{try{c.resize()}catch(_){}}), 60);
+}
+
+// ── SETTINGS UI ─────────────────────────────────────────────
+function renderSettings() {
+  document.getElementById('cfg-title').value = CFG.title || '';
+  document.getElementById('cfg-sub').value   = CFG.subtitle || '';
+  renderCapitals();
+  renderQuestions();
+  document.getElementById('app-title').textContent = CFG.title || 'Анализатор';
+  document.getElementById('app-sub').textContent   = CFG.subtitle || '';
+}
+
+const ROLES = [{v:'x',l:'Ось X'},{v:'y',l:'Ось Y'},{v:'size',l:'Размер'},{v:'other',l:'Другое'}];
+
+function renderCapitals() {
+  const el = document.getElementById('caps-list');
+  el.innerHTML = CFG.capitals.map((c,i) => `
+    <div class="row-sep">
+      <span style="font-size:18px;cursor:default" title="иконка">${c.emoji||'🔵'}</span>
+      <input type="text" value="${c.emoji||''}" placeholder="🔵" style="width:50px" onchange="CFG.capitals[${i}].emoji=this.value">
+      <input type="text" value="${c.label}" placeholder="Название" style="flex:1;min-width:100px" onchange="CFG.capitals[${i}].label=this.value;renderQuestions()">
+      <input type="color" value="${c.color}" onchange="CFG.capitals[${i}].color=this.value">
+      <select onchange="CFG.capitals[${i}].role=this.value">${ROLES.map(r=>`<option value="${r.v}"${c.role===r.v?' selected':''}>${r.l}</option>`).join('')}</select>
+      <button class="btn-sm btn-danger" onclick="removeCapital(${i})">✕</button>
+    </div>`).join('');
+}
+
+function addCapital() {
+  const id = 'cap'+Date.now();
+  CFG.capitals.push({id,label:'Новый капитал',emoji:'🔵',color:'#888888',role:'other'});
+  renderCapitals();
+}
+function removeCapital(i) {
+  const id = CFG.capitals[i].id;
+  CFG.capitals.splice(i,1);
+  CFG.questions = CFG.questions.filter(q=>q.capital!==id);
+  renderCapitals(); renderQuestions();
+}
+
+function renderQuestions() {
+  const el = document.getElementById('qs-list');
+  el.innerHTML = CFG.questions.map((q,qi) => `
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q${qi+1}</span>
+        <select onchange="CFG.questions[${qi}].capital=this.value;renderQuestions()" style="width:auto">
+          ${CFG.capitals.map(c=>`<option value="${c.id}"${q.capital===c.id?' selected':''}>${c.emoji} ${c.label}</option>`).join('')}
+        </select>
+        <input type="text" value="${q.label}" placeholder="Название вопроса" style="flex:1" onchange="CFG.questions[${qi}].label=this.value">
+        <button class="btn-sm btn-danger" onclick="removeQuestion(${qi})">✕</button>
+      </div>
+      <div id="opts-${qi}">
+        ${q.options.map((o,oi)=>`
+          <div class="opt-row">
+            <span class="lbl" style="width:20px">${oi}</span>
+            <input type="text" value="${o.text}" placeholder="ключевые слова через |" onchange="CFG.questions[${qi}].options[${oi}].text=this.value">
+            <span class="lbl">балл</span>
+            <input type="number" value="${o.score}" min="0" max="10" style="width:60px" onchange="CFG.questions[${qi}].options[${oi}].score=+this.value">
+            ${q.options.length>1?`<button class="btn-sm btn-danger" onclick="removeOption(${qi},${oi})">✕</button>`:'<div style="width:58px"></div>'}
+          </div>`).join('')}
+      </div>
+      <button class="btn-sm" onclick="addOption(${qi})" style="margin-top:4px">+ вариант</button>
+    </div>`).join('');
+}
+
+function addQuestion() {
+  const capId = CFG.capitals[0]?.id || '';
+  CFG.questions.push({capital:capId,label:'Новый вопрос',options:[{text:'',score:0},{text:'',score:1},{text:'',score:2}]});
+  renderQuestions();
+}
+function removeQuestion(qi) { CFG.questions.splice(qi,1); renderQuestions(); }
+function addOption(qi) { CFG.questions[qi].options.push({text:'',score:CFG.questions[qi].options.length}); renderQuestions(); }
+function removeOption(qi,oi) { if(CFG.questions[qi].options.length>1){CFG.questions[qi].options.splice(oi,1);renderQuestions();} }
+
+function saveConfig() {
+  CFG.title    = document.getElementById('cfg-title').value.trim() || 'Анализатор';
+  CFG.subtitle = document.getElementById('cfg-sub').value.trim();
+  document.getElementById('app-title').textContent = CFG.title;
+  document.getElementById('app-sub').textContent   = CFG.subtitle;
+  saveToStorage();
+  showToast('Сохранено ✓');
+}
+function exportConfig() {
+  document.getElementById('export-area').style.display='block';
+  document.getElementById('export-text').value=JSON.stringify(CFG,null,2);
+}
+function importConfig() {
+  try {
+    const v=JSON.parse(document.getElementById('import-text').value);
+    if(!v.capitals||!v.questions) throw new Error('Нет полей capitals/questions');
+    CFG=v; renderSettings(); saveToStorage();
+    document.getElementById('import-area').style.display='none';
+    showToast('Конфиг загружен ✓');
+  } catch(e) {
+    document.getElementById('import-err').textContent='Ошибка: '+e.message;
+    document.getElementById('import-err').style.display='inline';
+  }
+}
+function resetConfig() {
+  if(!confirm('Сбросить к умолчанию?')) return;
+  CFG=JSON.parse(JSON.stringify(DEFAULT)); renderSettings(); saveToStorage(); showToast('Сброшено');
+}
+
+// ── SCHEME TABLE ─────────────────────────────────────────────
+function buildSchemeTable() {
+  const t = document.getElementById('scheme-table');
+  t.innerHTML = '<tr><th>#</th><th>Капитал</th><th>Вопрос</th><th>Варианты → баллы</th></tr>' +
+    CFG.questions.map((q,i)=>{
+      const cap=CFG.capitals.find(c=>c.id===q.capital)||{emoji:'?',label:'?',color:'#888'};
+      const opts=q.options.map(o=>`${o.text.split('|')[0]} → ${o.score}`).join(', ');
+      return `<tr>
+        <td style="color:var(--text3)">${i+1}</td>
+        <td><span class="badge" style="background:${cap.color}">${cap.emoji} ${cap.label}</span></td>
+        <td>${q.label}</td>
+        <td style="font-size:11px;color:var(--text2)">${opts}</td>
+      </tr>`;
+    }).join('');
+}
+
+// ── SCORING ──────────────────────────────────────────────────
+function getMaxScores() {
+  const mx={};
+  CFG.capitals.forEach(c=>mx[c.id]=0);
+  CFG.questions.forEach(q=>{ mx[q.capital]+=Math.max(...q.options.map(o=>o.score)); });
+  return mx;
+}
+function scoreRow(row) {
+  const scores={};
+  CFG.capitals.forEach(c=>scores[c.id]=0);
+  CFG.questions.forEach((q,i)=>{
+    const a=(row[i]||'').toLowerCase().trim();
+    let best=0;
+    for(let oi=q.options.length-1;oi>=0;oi--){
+      const kws=q.options[oi].text.toLowerCase().split('|');
+      if(kws.some(kw=>kw.trim()&&a.includes(kw.trim()))){best=q.options[oi].score;break;}
+    }
+    scores[q.capital]+=best;
+  });
+  return scores;
+}
+function getQuad(scores,mx) {
+  const xCap=CFG.capitals.find(c=>c.role==='x')||CFG.capitals[0];
+  const yCap=CFG.capitals.find(c=>c.role==='y')||CFG.capitals[1];
+  const hX=scores[xCap.id]>=mx[xCap.id]/2;
+  const hY=scores[yCap.id]>=mx[yCap.id]/2;
+  if(hX&&hY) return 'Доминирующий класс';
+  if(!hX&&hY) return 'Культурный капитал';
+  if(hX&&!hY) return 'Экономический капитал';
+  return 'Доминируемый класс';
+}
+
+// ── CSV ───────────────────────────────────────────────────────
+function processCSV() {
+  const raw=document.getElementById('csv-input').value.trim();
+  const err=document.getElementById('csv-err');
+  err.style.display='none';
+  if(!raw){err.textContent='Вставьте CSV.';err.style.display='block';return;}
+  const parsed=Papa.parse(raw,{skipEmptyLines:true});
+  const rows=parsed.data;
+  if(rows.length<2){err.textContent='Мало строк.';err.style.display='block';return;}
+  const hdr=rows[0];
+  let start=0;
+  if((hdr[0]||'').toLowerCase().match(/отметка|timestamp|дата|время/)) start=1;
+  const need=CFG.questions.length;
+  const data=rows.slice(1).filter(r=>r.length>=start+need);
+  if(!data.length){err.textContent=`Нужно ${need} колонок ответов, найдено ${rows[1]?.length-start}.`;err.style.display='block';return;}
+  const mx=getMaxScores();
+  const results=data.map((r,i)=>{
+    const scores=scoreRow(r.slice(start,start+need));
+    const total=CFG.capitals.reduce((s,c)=>s+scores[c.id],0);
+    return{id:i+1,scores,total,quad:getQuad(scores,mx)};
+  });
+  renderResults(results,mx);
+}
+
+function loadSample() {
+  const pick=(opts,bias)=>{
+    const w=bias===0?[0.6,0.3,0.1]:bias===1?[0.2,0.5,0.3]:[0.05,0.2,0.75];
+    const r=Math.random();
+    return r<w[0]?opts[0]:r<w[0]+w[1]?opts[1]:opts[2];
+  };
+  const hdr=['Отметка времени',...CFG.questions.map(q=>q.label)];
+  const rows=[hdr];
+  for(let i=0;i<40;i++){
+    const bias=i<14?0:i<28?1:2;
+    const row=[`${String(1+i%28).padStart(2,'0')}.03.2025 ${String(9+i%8).padStart(2,'0')}:00`];
+    CFG.questions.forEach(q=>{
+      const noise=Math.random()<0.2?(Math.random()<0.5?-1:1):0;
+      const b=Math.max(0,Math.min(2,bias+noise));
+      row.push(pick(q.options.map(o=>o.text.split('|')[0]),b));
+    });
+    rows.push(row);
+  }
+  for(let i=rows.length-1;i>1;i--){const j=1+Math.floor(Math.random()*(i-1));[rows[i],rows[j]]=[rows[j],rows[i]];}
+  document.getElementById('csv-input').value=rows.map(r=>r.map(c=>c.includes(',')?`"${c}"`:c).join(',')).join('\n');
+}
+
+// ── RENDER RESULTS ─────────────────────────────────────────
+function destroyCharts(){Object.values(charts).forEach(c=>{try{c.destroy()}catch(_){}});charts={};}
+
+function renderResults(res,mx) {
+  destroyCharts();
+  document.getElementById('analyze-upload').style.display='none';
+  document.getElementById('analyze-results').style.display='block';
+  document.getElementById('rcnt').textContent=res.length;
+
+  const caps=CFG.capitals;
+  const totalMax=caps.reduce((s,c)=>s+mx[c.id],0);
+  const avg={};
+  caps.forEach(c=>avg[c.id]=res.reduce((s,r)=>s+r.scores[c.id],0)/res.length);
+  const avgTotal=caps.reduce((s,c)=>s+avg[c.id],0);
+
+  // Метрики
+  document.getElementById('metric-cards').innerHTML=[
+    ...caps.map(c=>`<div class="metric-card">
+      <div class="metric-lbl">${c.emoji} ${c.label}</div>
+      <div class="metric-val" style="color:${c.color}">${avg[c.id].toFixed(1)}</div>
+      <div class="metric-sub">из ${mx[c.id]}</div>
+    </div>`),
+    `<div class="metric-card">
+      <div class="metric-lbl">📊 Итого</div>
+      <div class="metric-val">${avgTotal.toFixed(1)}</div>
+      <div class="metric-sub">из ${totalMax}</div>
+    </div>`
+  ].join('');
+
+  // Пончик квадрантов
+  const qlabels=['Доминирующий класс','Культурный капитал','Экономический капитал','Доминируемый класс'];
+  charts.quad=new Chart(document.getElementById('quad-chart'),{
+    type:'doughnut',
+    data:{labels:qlabels,datasets:[{data:qlabels.map(l=>res.filter(r=>r.quad===l).length),
+      backgroundColor:['#3F38A0','#534AB7aa','#BA7517','#888'],borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'right',labels:{font:{size:11},color:'#888',padding:10}},
+        tooltip:{callbacks:{label:ctx=>` ${ctx.parsed} чел. (${Math.round(ctx.parsed/res.length*100)}%)`}}}}
+  });
+
+  // Пространство Бурдьё
+  const xCap=caps.find(c=>c.role==='x')||caps[0];
+  const yCap=caps.find(c=>c.role==='y')||caps[1];
+  const szCap=caps.find(c=>c.role==='size')||caps[2]||caps[0];
+  document.getElementById('scat-title').textContent=`Пространство Бурдьё — ${xCap.label} × ${yCap.label}`;
+  const xMid=mx[xCap.id]/2, yMid=mx[yCap.id]/2;
+  const qPlugin={id:'qp',beforeDatasetsDraw(chart){
+    const{ctx,chartArea:ca,scales:sc}=chart;
+    const px=sc.x.getPixelForValue(xMid),py=sc.y.getPixelForValue(yMid);
+    const qf=[
+      {x:ca.left,y:ca.top,  w:px-ca.left,h:py-ca.top,   c:'rgba(83,74,183,0.05)',l:'Культурный↑'},
+      {x:px,     y:ca.top,  w:ca.right-px,h:py-ca.top,  c:'rgba(31,161,97,0.05)', l:'Доминирующий'},
+      {x:ca.left,y:py,      w:px-ca.left,h:ca.bottom-py,c:'rgba(130,130,130,0.05)',l:'Доминируемый'},
+      {x:px,     y:py,      w:ca.right-px,h:ca.bottom-py,c:'rgba(186,117,23,0.05)',l:'Экономич.↑'},
+    ];
+    ctx.save();
+    qf.forEach(q=>{ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.w,q.h);
+      ctx.fillStyle='rgba(130,130,130,0.25)';ctx.font='10px sans-serif';ctx.textAlign='center';
+      ctx.fillText(q.l,q.x+q.w/2,q.y+q.h/2);});
+    ctx.strokeStyle='rgba(130,130,130,0.18)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(px,ca.top);ctx.lineTo(px,ca.bottom);
+    ctx.moveTo(ca.left,py);ctx.lineTo(ca.right,py);ctx.stroke();
+    ctx.restore();
+  }};
+  charts.scat=new Chart(document.getElementById('scat-chart'),{
+    type:'bubble',
+    data:{datasets:[{label:'Респонденты',
+      data:res.map(r=>({x:r.scores[xCap.id],y:r.scores[yCap.id],r:r.scores[szCap.id]*2+4,meta:r})),
+      backgroundColor:xCap.color+'66',borderColor:xCap.color+'cc',borderWidth:1}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:16},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label(ctx){
+        const m=ctx.raw.meta;
+        return[`Респондент ${m.id}`,...caps.map(c=>`${c.label}: ${m.scores[c.id]}/${mx[c.id]}`),`Итого: ${m.total}/${totalMax}`];
+      }}}},
+      scales:{
+        x:{min:-0.5,max:mx[xCap.id]+0.5,title:{display:true,text:`${xCap.label} (0–${mx[xCap.id]})`,font:{size:10},color:'#888'},
+           ticks:{stepSize:1,color:'#999',font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}},
+        y:{min:-0.5,max:mx[yCap.id]+0.5,title:{display:true,text:`${yCap.label} (0–${mx[yCap.id]})`,font:{size:10},color:'#888'},
+           ticks:{stepSize:1,color:'#999',font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}},
+      }},plugins:[qPlugin]
+  });
+  document.getElementById('q-legend').innerHTML=[
+    {l:'↖ Культурный выше',d:'Учёные, творческие профессии'},
+    {l:'↗ Доминирующий',d:'Элита — оба капитала высоки'},
+    {l:'↙ Доминируемый',d:'Оба капитала низкие'},
+    {l:'↘ Экономический выше',d:'Бизнес без культурного статуса'},
+  ].map(q=>`<div class="ql"><div class="ql-name">${q.l}</div><div class="ql-desc">${q.d}</div></div>`).join('');
+
+  // Бар-чарт
+  charts.bar=new Chart(document.getElementById('bar-chart'),{
+    type:'bar',
+    data:{labels:caps.map(c=>c.label),datasets:[{
+      data:caps.map(c=>Math.round(avg[c.id]/mx[c.id]*100)),
+      backgroundColor:caps.map(c=>c.color+'aa'),borderColor:caps.map(c=>c.color),
+      borderWidth:1,borderRadius:4,label:'%'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}% от максимума`}}},
+      scales:{x:{ticks:{color:'#999',font:{size:10}},grid:{display:false}},
+        y:{min:0,max:100,ticks:{callback:v=>v+'%',color:'#999',font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}}}}
+  });
+
+  // Дистрибуция
+  const dl=Array.from({length:totalMax+1},(_,i)=>i);
+  charts.dist=new Chart(document.getElementById('dist-chart'),{
+    type:'bar',
+    data:{labels:dl,datasets:[{data:dl.map(v=>res.filter(r=>r.total===v).length),
+      backgroundColor:'#534AB755',borderColor:'#534AB7',borderWidth:1,borderRadius:3,label:'чел.'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} чел.`}}},
+      scales:{x:{title:{display:true,text:'Итоговый балл',color:'#999',font:{size:10}},ticks:{color:'#999',font:{size:10}},grid:{display:false}},
+        y:{ticks:{stepSize:1,color:'#999',font:{size:10}},grid:{color:'rgba(128,128,128,0.1)'}}}}
+  });
+
+  // Таблица
+  document.getElementById('res-thead').innerHTML=
+    '<tr><th>#</th>'+caps.map(c=>`<th>${c.emoji} ${c.label} /−${mx[c.id]}</th>`).join('')+`<th>Итого /−${totalMax}</th><th>Квадрант</th></tr>`;
+  document.getElementById('res-tbody').innerHTML=res.map(r=>{
+    const tr=r.total/totalMax;
+    const tc=tr>=0.6?'tag-hi':tr>=0.35?'tag-mid':'tag-lo';
+    return`<tr><td style="color:var(--text3)">${r.id}</td>
+      ${caps.map(c=>{const v=r.scores[c.id];const rat=v/mx[c.id];
+        const cl=rat>=0.6?'tag-hi':rat>=0.35?'tag-mid':'tag-lo';
+        return`<td><span class="tag ${cl}">${v}</span></td>`;}).join('')}
+      <td><span class="tag ${tc}">${r.total}</span></td>
+      <td style="font-size:11px;color:var(--text2)">${r.quad}</td>
+    </tr>`;
+  }).join('');
+  setSubTab('overview');
+}
+
+function resetAnalysis(){
+  destroyCharts();
+  document.getElementById('analyze-upload').style.display='block';
+  document.getElementById('analyze-results').style.display='none';
+  document.getElementById('csv-input').value='';
+  document.getElementById('csv-err').style.display='none';
+}
+
+// ── TOAST ────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+(async()=>{
+  await loadFromStorage();
+  renderSettings();
+  buildSchemeTable();
+})();
+</script>
